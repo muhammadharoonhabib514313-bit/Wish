@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubab-e-Wafa</title>
+    <style>
+        /* Import Noto Nastaliq Urdu as a robust web-safe backup for Nastaleeq rendering */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #020f07; /* Pure Dark Matte Emerald Green shadow */
+            color: #f0e6d2;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+        }
+
+        audio { display: none; }
+
+        /* --- Classic Book Frame Structure (Fully Responsive) --- */
+        .book-container {
+            width: 95%;
+            max-width: 850px;
+            height: 90vh;
+            max-height: 680px;
+            position: relative;
+            padding: 25px;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 50px;
+            border: 2px solid #d4af37; /* Royal Matte Gold Border */
+            background: radial-gradient(circle, #002b11 0%, #020f07 100%);
+            border-radius: 8px;
+            box-shadow: 0px 0px 50px rgba(212, 175, 55, 0.12);
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* --- Text Directional Swipe Transitions --- */
+        .page.active .en-text {
+            animation: swipeFromLeft 1.5s ease-out forwards;
+        }
+
+        .page.active .ur-text {
+            animation: swipeFromRight 1.5s ease-out forwards;
+        }
+
+        @keyframes swipeFromLeft {
+            0% { opacity: 0; transform: translateX(-40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes swipeFromRight {
+            0% { opacity: 0; transform: translateX(40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        /* --- Classic Book Typography Setup --- */
+        .ur-text {
+            font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+            font-size: 24px;
+            line-height: 2.3; /* Expanded line height necessary to safeguard Nastaleeq from clipping */
+            margin-bottom: 25px;
+            direction: rtl;
+            text-align: justify;
+            color: #f4edd9;
+            text-shadow: 0px 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .en-text {
+            font-size: 15px;
+            line-height: 1.6;
+            font-style: italic;
+            color: #c4b18c;
+            margin-bottom: 30px;
+            max-width: 650px;
+        }
+
+        /* --- Elegant Controls --- */
+        button {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 10px 28px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        button:hover {
+            background: #d4af37;
+            color: #020f07;
+            box-shadow: 0px 0px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Page 1 Centralizing Gate Asset */
+        .lock-icon {
+            font-size: 65px;
+            cursor: pointer;
+            color: #d4af37;
+            transition: transform 0.3s ease;
+            animation: delicateGlow 2.5s infinite alternate;
+        }
+
+        @keyframes delicateGlow {
+            0% { filter: drop-shadow(0 0 2px #d4af37); transform: scale(1); }
+            100% { filter: drop-shadow(0 0 15px #d4af37); transform: scale(1.03); }
+        }
+
+        /* Page 4 Dynamic Interaction Rail */
+        .ribbon-slider {
+            width: 60%;
+            margin: 25px 0;
+            -webkit-appearance: none;
+            background: #332400;
+            border: 1px solid #d4af37;
+            height: 4px;
+            outline: none;
+        }
+
+        .ribbon-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #d4af37;
+            cursor: pointer;
+        }
+
+        /* Page 7 Literary Document Layout */
+        .scrollable-letter {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 15px;
+            text-align: justify;
+        }
+        
+        .scrollable-letter::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scrollable-letter::-webkit-scrollbar-thumb {
+            background-color: #d4af37;
+            border-radius: 2px;
+        }
+
+        /* --- Page 8 Premium Slideshow Frame --- */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 260px;
+            margin: 10px auto;
+            overflow: hidden;
+            border: 1px solid #d4af37;
+            border-radius: 4px;
+        }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(2, 15, 7, 0.85);
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .slider-btn:hover { background: #d4af37; color: #020f07; }
+        .prev-btn { left: 0; }
+        .next-btn { right: 0; }
+
+        /* Video Reel Overlay Setup */
+        .video-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 15, 7, 0.98);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* Atmospheric Falling Rose Particles */
+        .petal {
+            position: absolute;
+            background-color: #72091e; /* Deep Velvet Crimson Shade */
+            border-radius: 120% 0 120% 120%;
+            opacity: 0.6;
+            animation: fallAnimation linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fallAnimation {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- MOBILE SCREEN ADAPTABILITY (Media Queries) --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .book-container {
+                height: 95vh;
+                padding: 15px;
+            }
+            .page {
+                padding: 25px 20px;
+            }
+            .ur-text {
+                font-size: 19px;
+                line-height: 2.1;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+            .en-text {
+                font-size: 13px;
+                line-height: 1.5;
+                margin-bottom: 20px;
+            }
+            .slider-container {
+                max-width: 100%;
+                height: 190px;
+            }
+            .lock-icon {
+                font-size: 50px;
+            }
+            .scrollable-letter {
+                max-height: 350px;
+            }
+            button {
+                padding: 8px 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element to Handle Audio Track Integration -->
+    <audio id="bg-music" loop>
+        <source src="your-background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="book-container">
+
+        <!-- PAGE 1: THE SACRED GATEWAY -->
+        <div class="page active" id="page-1">
+            <div class="lock-icon" onclick="unlockBook()">🔒</div>
+            <br><br>
+            <p class="ur-text" style="text-align: center;">رباب، یہ صفحات الفاظ کا مجموعہ نہیں، بلکہ احترام اور رفاقت کے اس سفر کا آغاز ہیں جو میں نے اپنے دل میں تمہارے لیے چنا ہے۔</p>
+            <p class="en-text" style="text-align: center;">Rubab, these pages are not merely a collection of words, but the beginning of a journey of respect and companionship that I have chosen for you in my heart.</p>
+        </div>
+
+        <!-- PAGE 2: THE ENTRY OF GRACE -->
+        <div class="page" id="page-2">
+            <p class="ur-text">انسانی زندگی میں کچھ شخصیات کا ورود محض ایک اتفاق نہیں ہوتا، بلکہ مصلحتِ خداوندی کا مانیفیسٹو ہوتا ہے۔ تمہارا میری زندگی کے سفر میں شامل ہونا میرے لیے رب کریم کا وہ انعام ہے جس پر مژدہِ شکر ہمیشہ واجب رہے گا۔</p>
+            <p class="en-text">The entry of certain individuals into one's life is never a mere coincidence, but a manifestation of divine grace. Your presence in my life's journey is a blessing for which gratitude will always be profound.</p>
+            <button onclick="nextPage(3)">آگے چلیے — Page 3</button>
+        </div>
+
+        <!-- PAGE 3: THE COVENANT OF PRAYER -->
+        <div class="page" id="page-3">
+            <p class="ur-text">محبت جب پاکیزگی، خلوص اور دعا کے سانچے میں ڈھل جائے تو وہ ایک دائمی حقیقت بن جاتی ہے۔ میری مناجات اور سجدوں میں تمہاری سلامتی اور خوشحالی کا ذکر اس عہدِ وفا کی گواہی ہے جو میں نے اپنے خالق کے حضور انتہائی سنجیدگی سے پیش کیا ہے۔</p>
+            <p class="en-text">When love is molded in the sanctuary of purity and prayer, it transforms into an eternal bond. The mention of your well-being in my silent supplications stands as a testament to the vow of loyalty I hold before the Almighty.</p>
+            <button onclick="triggerPetals(); nextPage(4);">شمع روشن کریں — Page 4</button>
+        </div>
+
+        <!-- PAGE 4: ARTIFACTS OF THE SOUL -->
+        <div class="page" id="page-4">
+            <p class="ur-text">وقت گزرنے کے ساتھ ساتھ انسان بہت سی تبدیلیاں دیکھتا ہے، مگر کچھ قیمتی لمحات دل کی گہرائیوں میں نقش ہو جاتے ہیں۔ تمہاری سنجیدگی، تمہارا وقار اور تمہاری کہی ہوئی ہر بات میرے لیے وقار اور تمکنت کا ایک انمول اثاثہ ہے۔</p>
+            <p class="en-text">With the passage of time, one treasures rare and meaningful moments deep within the soul. Your dignity, your poise, and every word you share remain an invaluable asset of grace in my life.</p>
+            <input type="range" class="ribbon-slider" min="0" max="100" value="0" id="ribbon" oninput="checkSlider(this.value)">
+        </div>
+
+        <!-- PAGE 5: THE RESOLVE OF COMPANIONSHIP -->
+        <div class="page" id="page-5">
+            <p class="ur-text">ایک سچے رفیق کا اصل امتحان حالات کے نشیب و فراز میں اس کی ثابت قدمی ہے۔ میرا یہ پختہ عزم ہے کہ زندگی کے ہر موڑ پر، ہر آزمائش اور خوشی میں، میں تمہاری آسودگی اور وقار کا ضامن بن کر تمہارے شانہ بشانہ کھڑا رہوں گا۔</p>
+            <p class="en-text">The true testament of a companion lies within the changing tides of life. It is my silent resolve to stand firmly by your side through every season, safeguarding your peace of mind and dignity above all else.</p>
+            <button onclick="nextPage(6)">عہدِ رفاقت — Page 6</button>
+        </div>
+
+        <!-- PAGE 6: THE MOMENT OF ALIGNMENT -->
+        <div class="page" id="page-6">
+            <p class="ur-text">گھڑی کی سوئیاں چوبیس گھنٹوں کا دائرہ مکمل کر رہی ہیں، اور کائنات ایک ایسے پروقار لمحے کی شاہد بننے جا رہی ہے جو میرے لیے دلی مسرت، تہنیت اور دلی احترام کا سب سے بڑا سبب ہے۔</p>
+            <p class="en-text">The hands of the clock complete their silent circle, and the universe prepares to witness a moment that brings the profoundest joy and celebration to my heart.</p>
+            <button onclick="nextPage(7)">ساعتِ مبارک — Page 7</button>
+        </div>
+
+        <!-- PAGE 7: THE LITERARY VOW & EXPANDED BIRTHDAY WISH -->
+        <div class="page" id="page-7">
+            <div class="scrollable-letter">
+                <p class="ur-text" style="color:#d4af37; text-align:center; font-size: 26px; margin-bottom: 10px;">۲۷ دسمبر کی یہ پروقار ساعت تمہیں مبارک ہو، رباب! 💖</p>
+                
+                <p class="ur-text">آج کا دن محض ایک روایتی تاریخ نہیں، بلکہ اس معزز ہستی کی ولادت کا جشن ہے جس کے وجود نے میری زندگی کو متانت، حقیقی سکون اور ایک گہری معنویت عطا کی۔ میں دل کی انتہائی گہرائیوں سے تمہیں سالگرہ کی مبارکباد پیش کرتا ہوں اور بارگاہِ الٰہی میں دعاگو ہوں کہ آنے والا ہر برس تمہاری زندگی میں علم، صحت، پختہ ایمان اور بے پناہ برکتیں لے کر آئے۔ رب کریم سے دعا ہے کہ تمہارا دامن ہمیشہ ان خوشیوں سے بھرا رہے جو تمہارے شایانِ شان ہیں۔</p>
+                
+                <p class="ur-text">تمہاری سالگرہ کے اس پرمسرت موقع پر میرا یہ پیغام محض جذباتی الفاظ کا تبادلہ نہیں، بلکہ ایک انتہائی سنجیدہ, پختہ اور مخلصانہ اعتراف ہے۔ میں تمہاری شخصیت کے وقار، تمہاری فہم و فراست اور تمہاری پاکیزہ سوچ کا بے حد احترام کرتا ہوں۔ میری محبت کسی وقتی ابال یا عارضی جوش کا نام نہیں، بلکہ ایک ایسا پائیدار احساس ہے جو احترامِ باہمی، خلوصِ نیت اور ذہنی ہم آہنگی کی مضبوط بنیادوں پر قائم ہے۔ تم نے مجھے سکھایا کہ رفاقت کا اصل حسن سادگی اور متانت میں پوشیدہ ہے۔</p>
+                
+                <p class="ur-text">میں خدا اور اس کے برگزیدہ بندوں کے حضور گواہ بنا کر یہ عہد کرتا ہوں کہ زندگی کے ہر خوشگوار مرحلے اور ہر کٹھن موڑ پر، میں تمہارا سب سے مخلص، مضبوط اور قابلِ اعتماد رفیق بنوں گا۔ تمہاری عزت و آبرو کی حفاظت، تمہاری خوشیوں کا تحفظ اور تمہاری انفرادی و علمی ترقی میں تمہارا ساتھ دینا میری زندگی کے اہم ترین فرائض میں شامل رہے گا۔ میں دنیا کی ہر تلخی کو اپنے حصے میں قبول کرنے کا حوصلہ رکھتا ہوں، بشرطیکہ تمہارا چہرہ ہمیشہ ہر قسم کے ملال سے پاک رہے۔ خدا کرے کہ تمہارا یہ نیا سال تمہاری کامیابیوں کا پیش خیمہ ثابت ہو۔ سالگرہ مبارک ہو، رباب۔</p>
+                
+                <hr style="border:0; border-top:1px solid #d4af37; margin:15px 0;">
+                
+                <p class="en-text" style="text-align: justify; margin-bottom: 10px;">
+                    <strong>Wishing you a blessed and magnificent 27th of December, Rubab! 💖</strong><br><br>
+                    Today is not merely a date on the calendar, but a profound celebration of the day you brought grace, peace, and true meaning into this world. From the absolute depths of my heart, I wish you a very happy birthday. I pray to the Almighty that each coming year grants you immense wisdom, robust health, unyielding faith, and abundant divine joy. May your life be filled with blessings that match your noble presence.
+                </p>
+                <p class="en-text" style="text-align: justify;">
+                    On this special day, my message to you is a mature and lifelong promise. I harbor the deepest respect for your dignity, your intellect, and the absolute purity of your mind. My devotion to you is not built on fleeting, trivial emotions, but on a steadfast foundation of mutual respect and absolute sincerity. I solemnly resolve before the Divine that through every triumph and every challenge life presents, I will remain your most loyal, protective, and trusted companion, honoring your peace and aspirations above all else. Happy Birthday, Rubab.
+                </p>
+            </div>
+            <br>
+            <button onclick="nextPage(8)">خوابِ حقیقت — Page 8</button>
+        </div>
+
+        <!-- PAGE 8: MASHHAD HARAM IMAGE SLIDER, PROPOSAL & VIDEO SURPRISE -->
+        <div class="page" id="page-8">
+            <p class="ur-text" style="font-size:20px; margin-bottom:2px; text-align:center;">مقدس تمنا: مشہدِ معلیٰ (حرمِ امام علی بن موسیٰ الرضا علیہ السلام)</p>
+            <p class="en-text" style="margin-bottom:10px; text-align:center;">My Heartfelt Aspiration: Will Begin our shared journey under the sacred shadow of Maula (A.S).</p>
+            
+            <!-- Image Slider Framework -->
+            <div class="slider-container">
+                <div class="slides" id="slider-track">
+                    <img src="mashhad1.jpg" alt="Sanctuary Landscape 1" class="slide-img">
+                    <img src="mashhad2.jpg" alt="Sanctuary Landscape 2" class="slide-img">
+                    <img src="mashhad3.jpg" alt="Sanctuary Landscape 3" class="slide-img">
+                    <img src="mashhad4.jpg" alt="Sanctuary Landscape 4" class="slide-img">
+                </div>
+                <button class="slider-btn prev-btn" onclick="moveSlide(-1)">❮</button>
+                <button class="slider-btn next-btn" onclick="moveSlide(1)">❯</button>
+            </div>
+            
+            <!-- The Final Proposal Question Block -->
+            <p class="ur-text" style="font-size:22px; color:#d4af37; text-align:center; margin-top:10px; margin-bottom:15px; font-weight:bold;">
+                کیا تم اس پر رضا مند ہو کہ میرے ساتھ اپنی یہ زندگی گزار سکو؟
+            </p>
+            <button onclick="showVideoSurprise()" style="font-size:16px; padding:12px 35px; border-weight:2px;">جی ہاں 💖</button>
+
+            <!-- Hidden Reel Player Canvas Overlay inside Page 8 -->
+            <div class="video-overlay" id="reel-overlay">
+                <!-- Handles vertical short phone reel format natively (9:16 aspect ratio rules) -->
+                <video id="surprise-video" style="width:100%; max-width:320px; height:80vh; max-height:500px; object-fit:cover; border:1px solid #d4af37; border-radius:4px;" controls>
+                    <source src="your-short-reel.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <button onclick="closeVideo()" style="margin-top:10px; padding:6px 15px; font-size:11px;">✕ Close Video</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+
+        function unlockBook() {
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => {
+                console.log("Audio autoplay initiated following explicit user gesture.", error);
+            });
+            nextPage(2);
+        }
+
+        function nextPage(pageNumber) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+
+            const targetPage = document.getElementById(`page-${pageNumber}`);
+            if(targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+
+        function checkSlider(val) {
+            if(val == 100) {
+                nextPage(5);
+            }
+        }
+
+        function moveSlide(direction) {
+            const track = document.getElementById('slider-track');
+            const totalSlides = document.querySelectorAll('.slide-img').length;
+            
+            currentSlideIndex += direction;
+
+            if (currentSlideIndex >= totalSlides) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = totalSlides - 1;
+            }
+
+            const widthOffset = currentSlideIndex * -100;
+            track.style.transform = `translateX(${widthOffset}%)`;
+        }
+
+        function triggerPetals() {
+            for(let i = 0; i < 25; i++) {
+                let petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.width = Math.random() * 12 + 8 + 'px';
+                petal.style.height = Math.random() * 12 + 8 + 'px';
+                petal.style.animationDuration = Math.random() * 4 + 2.5 + 's';
+                petal.style.delay = Math.random() * 1.5 + 's';
+                document.body.appendChild(petal);
+
+                setTimeout(() => {
+                    petal.remove();
+                }, 5500);
+            }
+        }
+
+        /* --- Video Surprise Logic Functions --- */
+        function showVideoSurprise() {
+            const overlay = document.getElementById('reel-overlay');
+            const video = document.getElementById('surprise-video');
+            
+            // Display the video modal seamlessly inside the view
+            overlay.style.display = 'flex';
+            
+            // Safe trigger to auto play the provided video asset instantly
+            video.play().catch(err => {
+                console.log("Video auto play policy error tracking.", err);
+            });
+        }
+
+        function closeVideo() {
+            const overlay = document.getElementById('reel-overlay');
+            const video = document.getElementById('surprise-video');
+            
+            // Pause target video asset to maintain background sound clarity
+            video.pause();
+            overlay.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
