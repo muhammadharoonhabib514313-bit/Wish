@@ -23,9 +23,27 @@
             justify-content: center;
             align-items: center;
             font-family: 'Georgia', serif;
+            position: relative;
         }
 
         audio { display: none; }
+
+        /* --- Ambient Red Heart Particles --- */
+        .ambient-heart {
+            position: absolute;
+            color: #bd081c; /* Elegant Islamic/Romantic Deep Red */
+            pointer-events: none;
+            z-index: 1; /* Floats perfectly on top of green background but behind text */
+            animation: floatUpward linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUpward {
+            0% { transform: translateY(105vh) scale(0.6) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.5; }
+            85% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.1) rotate(360deg); opacity: 0; }
+        }
 
         /* --- Classic Book Frame Structure (Fully Responsive) --- */
         .book-container {
@@ -35,6 +53,7 @@
             max-height: 680px;
             position: relative;
             padding: 25px;
+            z-index: 2;
         }
 
         .page {
@@ -50,13 +69,19 @@
             text-align: center;
             padding: 40px 50px;
             border: 2px solid #d4af37; /* Royal Matte Gold Border */
-            background: radial-gradient(circle, #002b11 0%, #020f07 100%);
+            background: radial-gradient(circle, rgba(0, 43, 17, 0.95) 0%, rgba(2, 15, 7, 0.98) 100%);
             border-radius: 8px;
             box-shadow: 0px 0px 50px rgba(212, 175, 55, 0.12);
         }
 
         .page.active {
             display: flex;
+        }
+
+        /* Ensure content blocks stay strictly crisp and above the background animations */
+        .ur-text, .en-text, button, .slider-container, .lock-icon, h2, .ribbon-slider, .scrollable-letter {
+            position: relative;
+            z-index: 5;
         }
 
         /* --- Text Directional Swipe Transitions --- */
@@ -82,7 +107,7 @@
         .ur-text {
             font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
             font-size: 24px;
-            line-height: 2.3; /* Expanded line height necessary to safeguard Nastaleeq from clipping */
+            line-height: 2.3;
             margin-bottom: 25px;
             direction: rtl;
             text-align: justify;
@@ -227,63 +252,38 @@
             padding: 20px;
         }
 
-        /* Atmospheric Falling Rose Particles */
+        /* Atmospheric Falling Rose Particles (Page 3 specific effect) */
         .petal {
             position: absolute;
-            background-color: #72091e; /* Deep Velvet Crimson Shade */
+            background-color: #72091e;
             border-radius: 120% 0 120% 120%;
             opacity: 0.6;
             animation: fallAnimation linear infinite;
             pointer-events: none;
+            z-index: 3;
         }
         @keyframes fallAnimation {
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
             100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
         }
 
-        /* --- MOBILE SCREEN ADAPTABILITY (Media Queries) --- */
+        /* --- MOBILE SCREEN ADAPTABILITY --- */
         @media (max-width: 600px) {
-            body {
-                padding: 10px;
-            }
-            .book-container {
-                height: 95vh;
-                padding: 15px;
-            }
-            .page {
-                padding: 25px 20px;
-            }
-            .ur-text {
-                font-size: 19px;
-                line-height: 2.1;
-                margin-bottom: 15px;
-                text-align: center;
-            }
-            .en-text {
-                font-size: 13px;
-                line-height: 1.5;
-                margin-bottom: 20px;
-            }
-            .slider-container {
-                max-width: 100%;
-                height: 190px;
-            }
-            .lock-icon {
-                font-size: 50px;
-            }
-            .scrollable-letter {
-                max-height: 350px;
-            }
-            button {
-                padding: 8px 20px;
-                font-size: 12px;
-            }
+            body { padding: 10px; }
+            .book-container { height: 95vh; padding: 15px; }
+            .page { padding: 25px 20px; }
+            .ur-text { font-size: 19px; line-height: 2.1; margin-bottom: 15px; text-align: center; }
+            .en-text { font-size: 13px; line-height: 1.5; margin-bottom: 20px; }
+            .slider-container { max-width: 100%; height: 190px; }
+            .lock-icon { font-size: 50px; }
+            .scrollable-letter { max-height: 350px; }
+            button { padding: 8px 20px; font-size: 12px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Audio Element to Handle Audio Track Integration -->
+    <!-- Audio Element Reference Tag -->
     <audio id="bg-music" loop>
         <source src="your-background-music.mp3" type="audio/mpeg">
     </audio>
@@ -314,7 +314,7 @@
 
         <!-- PAGE 4: ARTIFACTS OF THE SOUL -->
         <div class="page" id="page-4">
-            <p class="ur-text">وقت گزرنے کے ساتھ ساتھ انسان بہت سی تبدیلیاں دیکھتا ہے، مگر کچھ قیمتی لمحات دل کی گہرائیوں میں نقش ہو جاتے ہیں۔ تمہاری سنجیدگی، تمہارا وقار اور تمہاری کہی ہوئی ہر بات میرے لیے وقار اور تمکنت کا ایک انمول اثاثہ ہے۔</p>
+            <p class="ur-text">وقت گزرنے کے ساتھ ساتھ انسان بہت سی تبدیلیاں دیکھتا ہے، مگر کچھ قیمتی لمحات دل کی گہرائیوں میں نقش ہو جاتے ہیں۔ تمہاری سنجیدگی، تمہارا وقار اور تمہاری کہی ہوئی ہر بات میرے لیے وقار اور تمکنت کا ایک انمول asset ہے۔</p>
             <p class="en-text">With the passage of time, one treasures rare and meaningful moments deep within the soul. Your dignity, your poise, and every word you share remain an invaluable asset of grace in my life.</p>
             <input type="range" class="ribbon-slider" min="0" max="100" value="0" id="ribbon" oninput="checkSlider(this.value)">
         </div>
@@ -340,7 +340,7 @@
                 
                 <p class="ur-text">آج کا دن محض ایک روایتی تاریخ نہیں، بلکہ اس معزز ہستی کی ولادت کا جشن ہے جس کے وجود نے میری زندگی کو متانت، حقیقی سکون اور ایک گہری معنویت عطا کی۔ میں دل کی انتہائی گہرائیوں سے تمہیں سالگرہ کی مبارکباد پیش کرتا ہوں اور بارگاہِ الٰہی میں دعاگو ہوں کہ آنے والا ہر برس تمہاری زندگی میں علم، صحت، پختہ ایمان اور بے پناہ برکتیں لے کر آئے۔ رب کریم سے دعا ہے کہ تمہارا دامن ہمیشہ ان خوشیوں سے بھرا رہے جو تمہارے شایانِ شان ہیں۔</p>
                 
-                <p class="ur-text">تمہاری سالگرہ کے اس پرمسرت موقع پر میرا یہ پیغام محض جذباتی الفاظ کا تبادلہ نہیں، بلکہ ایک انتہائی سنجیدہ, پختہ اور مخلصانہ اعتراف ہے۔ میں تمہاری شخصیت کے وقار، تمہاری فہم و فراست اور تمہاری پاکیزہ سوچ کا بے حد احترام کرتا ہوں۔ میری محبت کسی وقتی ابال یا عارضی جوش کا نام نہیں، بلکہ ایک ایسا پائیدار احساس ہے جو احترامِ باہمی، خلوصِ نیت اور ذہنی ہم آہنگی کی مضبوط بنیادوں پر قائم ہے۔ تم نے مجھے سکھایا کہ رفاقت کا اصل حسن سادگی اور متانت میں پوشیدہ ہے۔</p>
+                <p class="ur-text">تمہاری سالگرہ کے اس پرمسرت موقع پر میرا یہ پیغام محض جذباتی الفاظ کا تبادلہ نہیں، بلکہ ایک انتہائی سنجیدہ، پختہ اور مخلصانہ اعتراف ہے۔ میں تمہاری شخصیت کے وقار، تمہاری فہم و فراست اور تمہاری پاکیزہ سوچ کا بے حد احترام کرتا ہوں۔ میری محبت کسی وقتی ابال یا عارضی جوش کا نام نہیں، بلکہ ایک ایسا پائیدار احساس ہے جو احترامِ باہمی، خلوصِ نیت اور ذہنی ہم آہنگی کی مضبوط بنیادوں پر قائم ہے۔ تم نے مجھے سکھایا کہ رفاقت کا اصل حسن سادگی اور متانت میں پوشیدہ ہے۔</p>
                 
                 <p class="ur-text">میں خدا اور اس کے برگزیدہ بندوں کے حضور گواہ بنا کر یہ عہد کرتا ہوں کہ زندگی کے ہر خوشگوار مرحلے اور ہر کٹھن موڑ پر، میں تمہارا سب سے مخلص، مضبوط اور قابلِ اعتماد رفیق بنوں گا۔ تمہاری عزت و آبرو کی حفاظت، تمہاری خوشیوں کا تحفظ اور تمہاری انفرادی و علمی ترقی میں تمہارا ساتھ دینا میری زندگی کے اہم ترین فرائض میں شامل رہے گا۔ میں دنیا کی ہر تلخی کو اپنے حصے میں قبول کرنے کا حوصلہ رکھتا ہوں، بشرطیکہ تمہارا چہرہ ہمیشہ ہر قسم کے ملال سے پاک رہے۔ خدا کرے کہ تمہارا یہ نیا سال تمہاری کامیابیوں کا پیش خیمہ ثابت ہو۔ سالگرہ مبارک ہو، رباب۔</p>
                 
@@ -363,7 +363,6 @@
             <p class="ur-text" style="font-size:20px; margin-bottom:2px; text-align:center;">مقدس تمنا: مشہدِ معلیٰ (حرمِ امام علی بن موسیٰ الرضا علیہ السلام)</p>
             <p class="en-text" style="margin-bottom:10px; text-align:center;">My Heartfelt Aspiration: Will Begin our shared journey under the sacred shadow of Maula (A.S).</p>
             
-            <!-- Image Slider Framework -->
             <div class="slider-container">
                 <div class="slides" id="slider-track">
                     <img src="mashhad1.jpg" alt="Sanctuary Landscape 1" class="slide-img">
@@ -375,15 +374,13 @@
                 <button class="slider-btn next-btn" onclick="moveSlide(1)">❯</button>
             </div>
             
-            <!-- The Final Proposal Question Block -->
             <p class="ur-text" style="font-size:22px; color:#d4af37; text-align:center; margin-top:10px; margin-bottom:15px; font-weight:bold;">
                 کیا تم اس پر رضا مند ہو کہ میرے ساتھ اپنی یہ زندگی گزار سکو؟
             </p>
-            <button onclick="showVideoSurprise()" style="font-size:16px; padding:12px 35px; border-weight:2px;">جی ہاں 💖</button>
+            <button onclick="showVideoSurprise()" style="font-size:16px; padding:12px 35px;">جی ہاں 💖</button>
 
-            <!-- Hidden Reel Player Canvas Overlay inside Page 8 -->
+            <!-- Video Overlay Box inside Page 8 -->
             <div class="video-overlay" id="reel-overlay">
-                <!-- Handles vertical short phone reel format natively (9:16 aspect ratio rules) -->
                 <video id="surprise-video" style="width:100%; max-width:320px; height:80vh; max-height:500px; object-fit:cover; border:1px solid #d4af37; border-radius:4px;" controls>
                     <source src="your-short-reel.mp4" type="video/mp4">
                     Your browser does not support the video tag.
@@ -397,10 +394,37 @@
     <script>
         let currentSlideIndex = 0;
 
+        // Automatically start the continuous background heart animation loop when page loads
+        window.onload = function() {
+            startAmbientHearts();
+        };
+
+        function startAmbientHearts() {
+            setInterval(() => {
+                let heart = document.createElement('div');
+                heart.classList.add('ambient-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-5vh';
+                
+                // Randomize sizing and timing speed slightly for organic flow look
+                let size = Math.random() * 12 + 10;
+                heart.style.fontSize = size + 'px';
+                heart.style.animationDuration = Math.random() * 5 + 4 + 's';
+                
+                document.body.appendChild(heart);
+
+                // Housekeeping DOM clearance
+                setTimeout(() => {
+                    heart.remove();
+                }, 9000);
+            }, 500); // Spawns a soft ambient red heart every 500ms
+        }
+
         function unlockBook() {
             const music = document.getElementById('bg-music');
             music.play().catch(error => {
-                console.log("Audio autoplay initiated following explicit user gesture.", error);
+                console.log("Audio autoplay initialized successfully.", error);
             });
             nextPage(2);
         }
@@ -454,25 +478,18 @@
             }
         }
 
-        /* --- Video Surprise Logic Functions --- */
         function showVideoSurprise() {
             const overlay = document.getElementById('reel-overlay');
             const video = document.getElementById('surprise-video');
-            
-            // Display the video modal seamlessly inside the view
             overlay.style.display = 'flex';
-            
-            // Safe trigger to auto play the provided video asset instantly
             video.play().catch(err => {
-                console.log("Video auto play policy error tracking.", err);
+                console.log("Video gesture tracking setup error.", err);
             });
         }
 
         function closeVideo() {
             const overlay = document.getElementById('reel-overlay');
             const video = document.getElementById('surprise-video');
-            
-            // Pause target video asset to maintain background sound clarity
             video.pause();
             overlay.style.display = 'none';
         }
